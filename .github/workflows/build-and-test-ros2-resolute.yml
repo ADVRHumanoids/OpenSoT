@@ -1,0 +1,27 @@
+name: Build and Test (Resolute-ROS2)
+
+on:
+  push:
+    branches: [ "ros2" ]
+  pull_request:
+    branches: [ "ros2" ]
+  schedule:
+    - cron: "0 0 * * *"
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Build the Docker image and start the container
+      run: docker compose up -d
+      working-directory: ./docker/resolute-ros2 
+    - name: Compile the library
+      run: docker compose exec dev ./scripts/build.bash
+      working-directory: ./docker/resolute-ros2
+    - name: Run tests
+      run: docker compose exec dev ./scripts/test.bash
+      working-directory: ./docker/resolute-ros2

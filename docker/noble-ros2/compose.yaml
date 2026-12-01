@@ -1,3 +1,5 @@
+name: opensot-test-noble
+
 services:
   dev:
     build: .
